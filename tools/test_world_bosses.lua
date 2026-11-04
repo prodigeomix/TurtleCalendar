@@ -254,35 +254,46 @@ assert_true( "next_raid survives nil m.server_time", next_t ~= nil and next_t > 
 
 -- TEST 14: Edge of Madness Rotation Calibration (Eversong Wilds)
 m.realm = "Eversong Wilds"
-local oct24_ts = 1792858809 -- Saturday Oct 24, 2026 (Live in-game verified timestamp)
-m.server_time = oct24_ts
+local nov04_ts = 1793818320 -- Wednesday Nov 04, 2026 (Live in-game verified timestamp: Wushoolay)
+m.server_time = nov04_ts
 local eom_timer = m.timers[ "Eversong Wilds" ][ "eom" ]
-local elapsed = oct24_ts - eom_timer.anchor
+local elapsed = nov04_ts - eom_timer.anchor
 local cycle = math.floor( elapsed / (eom_timer.interval * 86400) )
 local active_eom_idx = math.mod( cycle, 4 ) + 1
-assert_eq( "Eversong Wilds active EOM boss on Oct 24, 2026 is Gri'lek (index 1)", active_eom_idx, 1 )
-assert_eq( "Gri'lek boss id matches", m.eom[ active_eom_idx ].id, "grilek" )
+assert_eq( "Eversong Wilds active EOM boss on Nov 04, 2026 is Wushoolay (index 2)", active_eom_idx, 2 )
+assert_eq( "Wushoolay boss id matches", m.eom[ active_eom_idx ].id, "wushoolay" )
 assert_eq( "EOM interval is 12 days (4 ZG lockouts)", eom_timer.interval, 12 )
 
--- Next reset occurs on Wednesday Nov 04, 2026 at 04:00 UTC (Reset #28)
+-- Next reset occurs on Monday Nov 16, 2026 at 04:00 UTC (Cycle 2)
 local next_eom = m.next_raid( eom_timer )
-local expected_next = eom_timer.anchor + (12 * 86400)
-assert_eq( "EOM next reset is anchor + 12 days", next_eom, expected_next )
+local expected_next = eom_timer.anchor + (2 * 12 * 86400)
+assert_eq( "EOM next reset is Monday Nov 16, 2026 at 04:00 UTC", next_eom, expected_next )
 
--- Cycle + 1 (+12 days) -> Hazza'rah (index 2)
-local next_cycle_ts = oct24_ts + 12 * 86400
-local c2 = math.floor( (next_cycle_ts - eom_timer.anchor) / (eom_timer.interval * 86400) )
-assert_eq( "EOM cycle + 1 advances to Hazza'rah (index 2)", math.mod( c2, 4 ) + 1, 2 )
+-- Cycle + 1 (+12 days: Nov 16 - Nov 28) -> Hazza'rah (index 3)
+local c1_ts = nov04_ts + 12 * 86400
+local c1 = math.floor( (c1_ts - eom_timer.anchor) / (eom_timer.interval * 86400) )
+assert_eq( "EOM cycle + 1 advances to Hazza'rah (index 3)", math.mod( c1, 4 ) + 1, 3 )
 
--- Cycle + 2 (+24 days) -> Renataki (index 3)
-local c3_ts = oct24_ts + 24 * 86400
+-- Cycle + 2 (+24 days: Nov 28 - Dec 10) -> Renataki (index 4)
+local c2_ts = nov04_ts + 24 * 86400
+local c2 = math.floor( (c2_ts - eom_timer.anchor) / (eom_timer.interval * 86400) )
+assert_eq( "EOM cycle + 2 advances to Renataki (index 4)", math.mod( c2, 4 ) + 1, 4 )
+
+-- Cycle + 3 (+36 days: Dec 10 - Dec 22) -> Gri'lek (index 1)
+local c3_ts = nov04_ts + 36 * 86400
 local c3 = math.floor( (c3_ts - eom_timer.anchor) / (eom_timer.interval * 86400) )
-assert_eq( "EOM cycle + 2 advances to Renataki (index 3)", math.mod( c3, 4 ) + 1, 3 )
+assert_eq( "EOM cycle + 3 advances to Gri'lek (index 1)", math.mod( c3, 4 ) + 1, 1 )
 
--- Cycle + 3 (+36 days) -> Wushoolay (index 4)
-local c4_ts = oct24_ts + 36 * 86400
-local c4 = math.floor( (c4_ts - eom_timer.anchor) / (eom_timer.interval * 86400) )
-assert_eq( "EOM cycle + 3 advances to Wushoolay (index 4)", math.mod( c4, 4 ) + 1, 4 )
+-- Retrospective verification: on Oct 26, 2026, active boss was Gri'lek (index 1)
+local oct26_ts = 1793036874 -- Monday Oct 26, 2026 (Logged Gri'lek kill)
+local oct26_c = math.floor( (oct26_ts - eom_timer.anchor) / (eom_timer.interval * 86400) )
+assert_eq( "Retrospective: active EOM boss on Oct 26, 2026 was Gri'lek (index 1)", math.mod( oct26_c, 4 ) + 1, 1 )
+
+-- Retrospective verification: on Oct 06, 2026, active boss was Hazza'rah (index 3)
+local oct06_ts = 1791311928 -- Tuesday Oct 06, 2026 (Logged Hazza'rah kill)
+local oct06_c = math.floor( (oct06_ts - eom_timer.anchor) / (eom_timer.interval * 86400) )
+local oct06_idx = math.mod( math.mod( oct06_c, 4 ) + 4, 4 ) + 1
+assert_eq( "Retrospective: active EOM boss on Oct 06, 2026 was Hazza'rah (index 3)", oct06_idx, 3 )
 
 print( "================================================================================" )
 print( string.format( "TEST RESULTS: %d PASSED, %d FAILED", passed, failed ) )
