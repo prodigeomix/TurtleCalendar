@@ -74,9 +74,9 @@ TurtleCalendar.bgs = {
 
 TurtleCalendar.eom = {
 	[ 1 ] = { id = "grilek", name = m.T[ "Gri'lek" ] },
-	[ 2 ] = { id = "wushoolay", name = m.T[ "Wushoolay" ] },
-	[ 3 ] = { id = "hazzarah", name = m.T[ "Hazza'rah" ] },
-	[ 4 ] = { id = "renataki", name = m.T[ "Renataki" ] }
+	[ 2 ] = { id = "hazzarah", name = m.T[ "Hazza'rah" ] },
+	[ 3 ] = { id = "renataki", name = m.T[ "Renataki" ] },
+	[ 4 ] = { id = "wushoolay", name = m.T[ "Wushoolay" ] }
 }
 
 TurtleCalendar.raids = {
@@ -124,7 +124,7 @@ function TurtleCalendar:init()
 			[ "kara" ]   = { interval = 5, anchor = m.time_utc( { year = 2026, month = 8, day = 15, hour = 4 } ) },
 			[ "zg" ]     = { interval = 3, anchor = m.time_utc( { year = 2026, month = 8, day = 12, hour = 4 } ) },
 			[ "tmh" ]    = { interval = 7, anchor = m.time_utc( { year = 2026, month = 8, day = 11, hour = 4 } ) },
-			[ "eom" ]    = { interval = 12, anchor = m.time_utc( { year = 2026, month = 10, day = 23, hour = 4 } ) },
+			[ "eom" ]    = { interval = 14, anchor = m.time_utc( { year = 2025, month = 3, day = 10, hour = 23 } ) },
 			[ "bg" ]     = { interval = 1, anchor = m.time_utc( { year = 2026, month = 8, day = 12, hour = 23 } ) },
 			[ "dmf" ]    = { interval = 7, anchor = m.time_utc( { year = 2026, month = 8, day = 30, hour = 23 } ) }
 		},
@@ -134,7 +134,7 @@ function TurtleCalendar:init()
 			[ "kara" ]   = { interval = 5, anchor = m.time_utc( { year = 2025, month = 8, day = 31, hour = 3 } ) },
 			[ "zg" ]     = { interval = 3, anchor = m.time_utc( { year = 2025, month = 8, day = 28, hour = 3 } ) },
 			[ "tmh" ]    = { interval = 7, anchor = m.time_utc( { year = 2025, month = 8, day = 27, hour = 3 } ) },
-			[ "eom" ]    = { interval = 12, anchor = m.time_utc( { year = 2026, month = 10, day = 23, hour = 3 } ) },
+			[ "eom" ]    = { interval = 14, anchor = m.time_utc( { year = 2025, month = 3, day = 10, hour = 23 } ) },
 			[ "bg" ]     = { interval = 1, anchor = m.time_utc( { year = 2025, month = 8, day = 31, hour = 23 } ) },
 			[ "dmf" ]    = { interval = 7, anchor = m.time_utc( { year = 2025, month = 8, day = 30, hour = 23 } ) }
 		},
@@ -144,7 +144,7 @@ function TurtleCalendar:init()
 			[ "kara" ]   = { interval = 5, anchor = m.time_utc( { year = 2025, month = 9, day = 2, hour = 3 } ) },
 			[ "zg" ]     = { interval = 3, anchor = m.time_utc( { year = 2025, month = 8, day = 30, hour = 3 } ) },
 			[ "tmh" ]    = { interval = 7, anchor = m.time_utc( { year = 2025, month = 8, day = 29, hour = 3 } ) },
-			[ "eom" ]    = { interval = 12, anchor = m.time_utc( { year = 2026, month = 10, day = 23, hour = 3 } ) },
+			[ "eom" ]    = { interval = 14, anchor = m.time_utc( { year = 2025, month = 3, day = 10, hour = 23 } ) },
 			[ "bg" ]     = { interval = 1, anchor = m.time_utc( { year = 2025, month = 8, day = 31, hour = 23 } ) },
 			[ "dmf" ]    = { interval = 7, anchor = m.time_utc( { year = 2025, month = 8, day = 30, hour = 23 } ) }
 		},
@@ -154,7 +154,7 @@ function TurtleCalendar:init()
 			[ "kara" ]   = { interval = 5, anchor = m.time_utc( { year = 2025, month = 9, day = 2, hour = 3 } ) },
 			[ "zg" ]     = { interval = 3, anchor = m.time_utc( { year = 2025, month = 8, day = 30, hour = 3 } ) },
 			[ "tmh" ]    = { interval = 7, anchor = m.time_utc( { year = 2025, month = 8, day = 29, hour = 3 } ) },
-			[ "eom" ]    = { interval = 12, anchor = m.time_utc( { year = 2026, month = 10, day = 23, hour = 3 } ) },
+			[ "eom" ]    = { interval = 14, anchor = m.time_utc( { year = 2025, month = 3, day = 10, hour = 23 } ) },
 			[ "bg" ]     = { interval = 1, anchor = m.time_utc( { year = 2025, month = 8, day = 31, hour = 23 } ) },
 			[ "dmf" ]    = { interval = 7, anchor = m.time_utc( { year = 2025, month = 8, day = 30, hour = 23 } ) }
 		},
@@ -164,7 +164,7 @@ function TurtleCalendar:init()
 			[ "kara" ]   = { interval = 5, anchor = m.time_utc( { year = 2025, month = 8, day = 31, hour = 3 } ) },
 			[ "zg" ]     = { interval = 3, anchor = m.time_utc( { year = 2025, month = 8, day = 28, hour = 3 } ) },
 			[ "tmh" ]    = { interval = 7, anchor = m.time_utc( { year = 2025, month = 8, day = 27, hour = 3 } ) },
-			[ "eom" ]    = { interval = 12, anchor = m.time_utc( { year = 2026, month = 10, day = 23, hour = 3 } ) },
+			[ "eom" ]    = { interval = 14, anchor = m.time_utc( { year = 2025, month = 3, day = 10, hour = 23 } ) },
 			[ "bg" ]     = { interval = 1, anchor = m.time_utc( { year = 2025, month = 8, day = 31, hour = 23 } ) },
 			[ "dmf" ]    = { interval = 7, anchor = m.time_utc( { year = 2025, month = 8, day = 30, hour = 23 } ) }
 		},
@@ -174,7 +174,7 @@ function TurtleCalendar:init()
 			[ "kara" ]   = { interval = 5, anchor = m.time_utc( { year = 2025, month = 9, day = 2, hour = 3 } ) },
 			[ "zg" ]     = { interval = 3, anchor = m.time_utc( { year = 2025, month = 8, day = 30, hour = 3 } ) },
 			[ "tmh" ]    = { interval = 7, anchor = m.time_utc( { year = 2025, month = 8, day = 29, hour = 3 } ) },
-			[ "eom" ]    = { interval = 12, anchor = m.time_utc( { year = 2026, month = 10, day = 23, hour = 3 } ) },
+			[ "eom" ]    = { interval = 14, anchor = m.time_utc( { year = 2025, month = 3, day = 10, hour = 23 } ) },
 			[ "bg" ]     = { interval = 1, anchor = m.time_utc( { year = 2025, month = 8, day = 31, hour = 23 } ) },
 			[ "dmf" ]    = { interval = 7, anchor = m.time_utc( { year = 2025, month = 8, day = 30, hour = 23 } ) }
 		},
@@ -1043,7 +1043,7 @@ function TurtleCalendar.create_frame()
 		background = m.images[ "eom" ],
 		header = "Boss",
 		sub1 = m.T[ "Zul'Gurub" ] .. " " .. m.T[ "Edge of Madness" ],
-		sub2 = string.format( m.T[ "Resets every %d days" ], 12 ),
+		sub2 = string.format( m.T[ "Resets every %d days" ], 14 ),
 		width = bw,
 		height = bh
 	} )

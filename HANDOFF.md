@@ -1,7 +1,7 @@
 # TurtleCalendar — Project Status & Handoff Document
 
-> **Last Updated:** 2026-11-04 18:55 (Antigravity Assistant)  
-> **Status:** Production Ready (v1.4.7)  
+> **Last Updated:** 2026-12-03 07:22 (Antigravity Assistant)  
+> **Status:** Production Ready (v1.4.8)  
 > **Target Engine:** Turtle WoW 1.18.1 / Vanilla 1.12.1 Client (Turtle WoW & Capybara Paradise realms)  
 > **Active Verification:** `python tools/run_tests.py` → **ALL 5 CHECKS PASS** (Native Lua 5.0.3 syntax compiler, Lua 5.0 AST compliance, AST global leaks, 50 live runtime tests, and WoW AddOn Auditor & Engine Resilience)
 
@@ -43,4 +43,4 @@
 - [x] Live runtime verification suite passing 46/46 tests on native Lua 5.0.3 VM.
 - [x] Integrated WoW Addon Auditor & Engine Resilience gate (`audit_addon.py`) verifying 0 criticals/warnings.
 - [x] Real-time clock auto-calibration via `GetSavedInstanceInfo`, `m.db.use_server_time` server timezone toggle, dynamic weekly reset calculation, and guarded Kalimdor skybox offset.
-- [x] Epistemically grounded Edge of Madness (EOM) boss rotation and timers against multi-week Chronicle combat telemetry: 12-day interval (exactly 4 Zul'Gurub 3-day lockouts) anchored to `2026-10-23 04:00 UTC` with server-specific boss progression: Gri'lek -> Wushoolay -> Hazza'rah -> Renataki. Verified retroactively against Oct 6 Hazza'rah kill, Oct 26 Gri'lek kill, and live Nov 4 Wushoolay rollover (Next reset: Monday, Nov 16, 2026 at 04:00 UTC).
+- [x] Restored canonical 14-day (bi-weekly) Edge of Madness (EOM) boss rotation (`Gri'lek -> Hazza'rah -> Renataki -> Wushoolay`) across all realms anchored to `2025-03-10 23:00 UTC` (Tuesday 00:00 CET / 01:00 EET). Matches `WrynnPost` (Eversong Wilds) and `edgeofmadnesscalendar.com` to the minute: Hazza'rah active Dec 1–15, Renataki Dec 15–29, Wushoolay Dec 29–Jan 12, Gri'lek Jan 12–26.

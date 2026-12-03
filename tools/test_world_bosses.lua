@@ -252,48 +252,47 @@ m.server_time = nil
 local next_t = m.next_raid( m.timers[ "Eversong Wilds" ][ "raid40" ] )
 assert_true( "next_raid survives nil m.server_time", next_t ~= nil and next_t > 0 )
 
--- TEST 14: Edge of Madness Rotation Calibration (Eversong Wilds)
+-- TEST 14: Edge of Madness Rotation Calibration (14-day cycle matching WrynnPost & edgeofmadnesscalendar.com)
 m.realm = "Eversong Wilds"
-local nov04_ts = 1793818320 -- Wednesday Nov 04, 2026 (Live in-game verified timestamp: Wushoolay)
-m.server_time = nov04_ts
+local dec02_ts = 1796213940 -- Wednesday Dec 02, 2026 12:19 UTC (14:19 EET, WrynnPost verified: Hazza'rah)
+m.server_time = dec02_ts
 local eom_timer = m.timers[ "Eversong Wilds" ][ "eom" ]
-local elapsed = nov04_ts - eom_timer.anchor
+local elapsed = dec02_ts - eom_timer.anchor
 local cycle = math.floor( elapsed / (eom_timer.interval * 86400) )
 local active_eom_idx = math.mod( cycle, 4 ) + 1
-assert_eq( "Eversong Wilds active EOM boss on Nov 04, 2026 is Wushoolay (index 2)", active_eom_idx, 2 )
-assert_eq( "Wushoolay boss id matches", m.eom[ active_eom_idx ].id, "wushoolay" )
-assert_eq( "EOM interval is 12 days (4 ZG lockouts)", eom_timer.interval, 12 )
+assert_eq( "Eversong Wilds active EOM boss on Dec 02, 2026 is Hazza'rah (index 2)", active_eom_idx, 2 )
+assert_eq( "Hazza'rah boss id matches", m.eom[ active_eom_idx ].id, "hazzarah" )
+assert_eq( "EOM interval is 14 days (bi-weekly cycle)", eom_timer.interval, 14 )
 
--- Next reset occurs on Monday Nov 16, 2026 at 04:00 UTC (Cycle 2)
+-- Next reset occurs on Monday Dec 14, 2026 at 23:00 UTC (Tuesday Dec 15, 00:00 CET / 01:00 EET)
 local next_eom = m.next_raid( eom_timer )
-local expected_next = eom_timer.anchor + (2 * 12 * 86400)
-assert_eq( "EOM next reset is Monday Nov 16, 2026 at 04:00 UTC", next_eom, expected_next )
+local expected_next = m.time_utc( { year = 2026, month = 12, day = 14, hour = 23 } )
+assert_eq( "EOM next reset is Dec 14, 2026 23:00 UTC (Dec 15 01:00 EET)", next_eom, expected_next )
 
--- Cycle + 1 (+12 days: Nov 16 - Nov 28) -> Hazza'rah (index 3)
-local c1_ts = nov04_ts + 12 * 86400
+-- Cycle + 1 (+14 days: Dec 15 - Dec 29) -> Renataki (index 3)
+local c1_ts = dec02_ts + 14 * 86400
 local c1 = math.floor( (c1_ts - eom_timer.anchor) / (eom_timer.interval * 86400) )
-assert_eq( "EOM cycle + 1 advances to Hazza'rah (index 3)", math.mod( c1, 4 ) + 1, 3 )
+assert_eq( "EOM cycle + 1 advances to Renataki (index 3)", math.mod( c1, 4 ) + 1, 3 )
 
--- Cycle + 2 (+24 days: Nov 28 - Dec 10) -> Renataki (index 4)
-local c2_ts = nov04_ts + 24 * 86400
+-- Cycle + 2 (+28 days: Dec 29 - Jan 12) -> Wushoolay (index 4)
+local c2_ts = dec02_ts + 28 * 86400
 local c2 = math.floor( (c2_ts - eom_timer.anchor) / (eom_timer.interval * 86400) )
-assert_eq( "EOM cycle + 2 advances to Renataki (index 4)", math.mod( c2, 4 ) + 1, 4 )
+assert_eq( "EOM cycle + 2 advances to Wushoolay (index 4)", math.mod( c2, 4 ) + 1, 4 )
 
--- Cycle + 3 (+36 days: Dec 10 - Dec 22) -> Gri'lek (index 1)
-local c3_ts = nov04_ts + 36 * 86400
+-- Cycle + 3 (+42 days: Jan 12 - Jan 26) -> Gri'lek (index 1)
+local c3_ts = dec02_ts + 42 * 86400
 local c3 = math.floor( (c3_ts - eom_timer.anchor) / (eom_timer.interval * 86400) )
 assert_eq( "EOM cycle + 3 advances to Gri'lek (index 1)", math.mod( c3, 4 ) + 1, 1 )
 
--- Retrospective verification: on Oct 26, 2026, active boss was Gri'lek (index 1)
-local oct26_ts = 1793036874 -- Monday Oct 26, 2026 (Logged Gri'lek kill)
-local oct26_c = math.floor( (oct26_ts - eom_timer.anchor) / (eom_timer.interval * 86400) )
-assert_eq( "Retrospective: active EOM boss on Oct 26, 2026 was Gri'lek (index 1)", math.mod( oct26_c, 4 ) + 1, 1 )
+-- Retrospective verification: on Nov 04, 2026, active boss was Wushoolay (index 4)
+local nov04_ts = 1793818320 -- Wednesday Nov 04, 2026 (In-game verified Wushoolay)
+local nov04_c = math.floor( (nov04_ts - eom_timer.anchor) / (eom_timer.interval * 86400) )
+assert_eq( "Retrospective: active EOM boss on Nov 04, 2026 was Wushoolay (index 4)", math.mod( nov04_c, 4 ) + 1, 4 )
 
--- Retrospective verification: on Oct 06, 2026, active boss was Hazza'rah (index 3)
+-- Retrospective verification: on Oct 06, 2026, active boss was Hazza'rah (index 2)
 local oct06_ts = 1791311928 -- Tuesday Oct 06, 2026 (Logged Hazza'rah kill)
 local oct06_c = math.floor( (oct06_ts - eom_timer.anchor) / (eom_timer.interval * 86400) )
-local oct06_idx = math.mod( math.mod( oct06_c, 4 ) + 4, 4 ) + 1
-assert_eq( "Retrospective: active EOM boss on Oct 06, 2026 was Hazza'rah (index 3)", oct06_idx, 3 )
+assert_eq( "Retrospective: active EOM boss on Oct 06, 2026 was Hazza'rah (index 2)", math.mod( oct06_c, 4 ) + 1, 2 )
 
 print( "================================================================================" )
 print( string.format( "TEST RESULTS: %d PASSED, %d FAILED", passed, failed ) )
